@@ -36,7 +36,7 @@ import com.example.hospitalmanagementsystem.ui.theme.screens.register.RegisterSc
 
 
 @Composable
-fun RegisterScreen(navController: NavController? = null) {
+fun LoginScreen(navController: NavController) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     Column(modifier = Modifier.fillMaxSize(),
@@ -85,8 +85,9 @@ fun RegisterScreen(navController: NavController? = null) {
 
         }
     }}
+
 @Preview(showBackground=true, showSystemUi =true)
 @Composable
-fun RegisterScreenPreview(){
-    RegisterScreen(rememberNavController())
+fun LoginPreview(){
+    LoginScreen(rememberNavController())
 }

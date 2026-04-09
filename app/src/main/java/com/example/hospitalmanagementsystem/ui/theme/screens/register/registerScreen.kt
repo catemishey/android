@@ -25,19 +25,26 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.hospitalmanagementsystem.R
+import com.example.hospitalmanagementsystem.data.AuthViewModel
 
 @Composable
-fun RegisterScreen(NavController){
+fun RegisterScreen(navController: NavController){
     var username by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var confirmpassword by remember { mutableStateOf("") }
+    val authViewModel: AuthViewModel= viewModel()
+    val context = LocalContext.current
     Column(modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center){
@@ -58,7 +65,7 @@ fun RegisterScreen(NavController){
             onValueChange = {username=it},
             label={Text(text="Enter Username")},
             placeholder ={Text(text = "please enter Username")},
-            leadingIcon = { Icon(Icons) }
+            leadingIcon = { Icon(Icons.Default.Username,contentDescription = null) }
         )
 
         OutlinedTextField(
@@ -82,7 +89,12 @@ fun RegisterScreen(NavController){
             leadingIcon = {Icon(Icons.Default.Check,contentDescription = null)})
 
 
-        Button(onClick = {}) {Text(text = "Register") }
+        Button(onClick = {authViewModel.signup(
+            username=username,
+             password = password,
+            confirmpassword=confirmpassword,
+             navController=navController,
+             context = context)}) {Text(text = "Register") }
         Row{
             Text(text = "Already Registered?", color = Color.Red)
             Spacer(modifier = Modifier.width(5.dp))
